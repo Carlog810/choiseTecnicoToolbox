@@ -1,0 +1,22 @@
+{
+  "firstName": "Test",
+  "lastName": "User",
+  "name": "Test User",
+  "email": "testuser_tbx_2026@yopmail.com",
+  "password": "Test@12345",
+  "phone": "5551234567",
+  "dob": {
+    "day": "15",
+    "month": "June",
+    "year": "1990"
+  },
+  "address": {
+    "company": "Toolbox QA",
+    "address1": "123 Test Street",
+    "address2": "Suite 100",
+    "country": "United States",
+    "state": "New York",
+    "city": "New York",
+    "zipcode": "10001"
+  }
+}

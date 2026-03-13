@@ -1,0 +1,22 @@
+{
+  "name": "choise-tecnico-toolbox",
+  "version": "1.0.0",
+  "description": "Technical challenge QA - UI & API tests with Cypress",
+  "scripts": {
+    "cy:run": "cypress run",
+    "cy:open": "cypress open",
+    "cy:run:ui": "cypress run --spec 'cypress/e2e/ui/**'",
+    "cy:run:api": "cypress run --spec 'cypress/e2e/api/**'"
+  },
+  "author": "Carlos alberto Gaona",
+  "license": "MIT",
+  "keywords": ["cypress", "qa", "e2e", "testing", "api"],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0"
+  }
+}
+
