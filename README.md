@@ -14,7 +14,7 @@ End-to-end and API test suite built with Cypress, covering UI flows on [Automati
 ## Installation
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/Carlog810/choiseTecnicoToolbox.git
 cd choiseTecnicoToolbox
 npm install
 ```
@@ -75,13 +75,13 @@ npm install
 ### API Tests — echo-serv.tbxnet.com
 
 **`qa-test1.cy.js`** — `GET /v1/qa/test1`
-- Status code: 200 ✅
+- Status code: 200 
 - Response time < 3000ms
 - Content-Type: `application/json`
 - Body contains `ok: true` and a valid ISO 8601 `date` field
 
 **`qa-test2.cy.js`** — `GET /v1/qa/test2`
-- Status code: 500 ❌ (known server-side bug — see `results/bug-report-test2.md`)
+- Status code: 500  (known server-side bug — see `results/bug-report-test2.md`)
 - Response time < 3000ms
 - Content-Type: `application/json`
 - Documents the error payload structure: `{code: "SYS-ERR", details: "SYSTEM_ERROR"}`
@@ -93,8 +93,8 @@ npm install
 
 | Endpoint        | Status | Report |
 |-----------------|--------|--------|
-| GET /v1/qa/test1 | ✅ 200 OK | — |
-| GET /v1/qa/test2 | ❌ 500 SYSTEM_ERROR | [results/bug-report-test2.md](results/bug-report-test2.md) |
+| GET /v1/qa/test1 | 200 OK | — |
+| GET /v1/qa/test2 | 500 SYSTEM_ERROR | [results/bug-report-test2.md](bug-report-test2.md) |
 
 ---
 
@@ -113,19 +113,20 @@ curl -L -X POST 'https://echo-serv.tbxnet.com/v1/test'
 }'
 ```
 
+
 ### Errors found
 
-**Error 1 — Unescaped double quotes inside JSON string**
-The value `"David "Dave" Letterman"` contains unescaped `"` characters that break the JSON structure.
-- Fix: `"David \"Dave\" Letterman"`
+**Error 1 — Comillas dobles sin escapar dentro del JSON**
+El valor `"David "Dave" Letterman"` contiene comillas dobles internas sin escapar que rompen la estructura del JSON.
+- Corrección: `"David \"Dave\" Letterman"`
 
-**Error 2 — Single-quote nesting inside single-quoted shell string**
-`'''Hits'''` inside `'...'` — single quotes cannot be nested or escaped within a single-quoted bash string. The shell closes the string at the first `'`, causing a syntax error.
-- Fix: Remove the single quotes from the value (`"Greatest Hits Album"`) or restructure using `$'...'` syntax.
+**Error 2 — Anidamiento de comillas simples dentro de una cadena entre comillas simples**
+`'''Hits'''` dentro de `'...'` — las comillas simples no pueden anidarse ni escaparse dentro de una cadena bash entre comillas simples. El shell cierra la cadena en la primera `'`, causando un error de sintaxis.
+- Corrección: Eliminar las comillas simples del valor (`"Greatest Hits Album"`) o reestructurar el comando usando la sintaxis `$'...'`.
 
-**Error 3 — Missing line continuation backslashes**
-A multi-line `curl` command in bash requires `\` at the end of each line (except the last). Without them, the shell treats each flag as a separate command, breaking the entire invocation.
-- Fix: Add `\` at the end of each non-final line.
+**Error 3 — Falta el carácter de continuación de línea `\`**
+Un comando `curl` multilínea en bash requiere `\` al final de cada línea (excepto la última). Sin ellos, el shell interpreta cada flag como un comando separado, rompiendo toda la invocación.
+- Corrección: Agregar `\` al final de cada línea que no sea la última.
 
 ### Corrected command
 

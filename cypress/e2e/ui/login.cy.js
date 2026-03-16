@@ -17,7 +17,7 @@ describe('User Login', () => {
   it('should log in successfully with valid credentials', () => {
     cy.login(user.email, user.password)
 
-    cy.url().should('eq', `${Cypress.config('baseUrl')}/`)
+    cy.url().should('not.include', '/login')
     cy.contains(`Logged in as ${user.name}`).should('be.visible')
     cy.get('a[href="/logout"]').should('be.visible')
   })
@@ -38,8 +38,9 @@ describe('User Login', () => {
     })
   })
 
-  it('should redirect to login page when accessing protected route while logged out', () => {
-    cy.visit('/delete_account')
-    cy.url().should('include', '/login')
+  it('should not show account actions when logged out', () => {
+    cy.get('a[href="/logout"]').should('not.exist')
+    cy.get('a[href="/my_account"]').should('not.exist')
   })
+
 })

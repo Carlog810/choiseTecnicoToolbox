@@ -8,7 +8,7 @@
     "cy:run:ui": "cypress run --spec 'cypress/e2e/ui/**'",
     "cy:run:api": "cypress run --spec 'cypress/e2e/api/**'"
   },
-  "author": "Carlos alberto Gaona",
+  "author": "Carlos Alberto Gaona",
   "license": "MIT",
   "keywords": ["cypress", "qa", "e2e", "testing", "api"],
   "engines": {

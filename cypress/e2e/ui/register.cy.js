@@ -2,10 +2,14 @@
 
 describe('User Registration', () => {
   let user
+  let uniqueEmail
 
   before(() => {
     cy.fixture('user').then((data) => {
       user = data
+      // Generate unique email on each test run to avoid "already exists" conflict
+      const timestamp = Date.now()
+      uniqueEmail = `testuser_tbx_${timestamp}@yopmail.com`
     })
   })
 
@@ -16,7 +20,7 @@ describe('User Registration', () => {
   it('should register a new user successfully', () => {
     // Fill signup form (name + email)
     cy.get('[data-qa="signup-name"]').type(user.name)
-    cy.get('[data-qa="signup-email"]').type(user.email)
+    cy.get('[data-qa="signup-email"]').type(uniqueEmail)
     cy.get('[data-qa="signup-button"]').click()
 
     // Account information page
@@ -64,7 +68,7 @@ describe('User Registration', () => {
 
   it('should show error when registering with an existing email', () => {
     cy.get('[data-qa="signup-name"]').type(user.name)
-    cy.get('[data-qa="signup-email"]').type(user.email)
+    cy.get('[data-qa="signup-email"]').type(uniqueEmail)
     cy.get('[data-qa="signup-button"]').click()
 
     cy.contains('Email Address already exist!').should('be.visible')
